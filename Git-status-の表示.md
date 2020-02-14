@@ -16,14 +16,13 @@ function fish_prompt --description 'Write out the prompt'
             set suffix '#'
         case '*'
             set color_cwd $fish_color_cwd
-            set suffix '>'
+            set suffix (__fish_git_prompt) '>'
     end
 # main
     echo -n -s "$USER" @ (prompt_hostname) ' ' (set_color $color_cwd) (prompt_pwd) (set_color normal) "$suffix "
 
 # Git
     set last_status $status
-    printf '%s' (__fish_git_prompt)
     set_color normal
 end
 ```
