@@ -32,9 +32,9 @@ function fish_prompt
 end
 ```
 ## 表示・状態
-* staging に追加されていないファイルがある状態'⚡'
-* git addされている状態'→='
-* commit されているがpush されていない状態'+'
+* staging に追加されていないファイルがある状態`⚡`
+* git addされている状態`→=`
+* commit されているがpush されていない状態`+`
 * クリーンな状態`=`
 
 [参考文献](https://qiita.com/mom0tomo/items/b593c0e98c1eea70a114)
