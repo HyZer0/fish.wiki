@@ -3,17 +3,25 @@
 
 ### ~/.config/fish/functions/fish_prompt.fish
 ```bash
-function fish_prompt
-    test $SSH_TTY
-    and printf (set_color red)$USER(set_color brwhite)'@'(set_color yellow)(prompt_hostname)' '
-    test $USER = 'root'
-    and echo (set_color red)"#"
-
-    # Main
+function fish_prompt --description 'Write out the prompt'
+        set -l color_cwd
+    set -l suffix
+    switch "$USER"
+        case root toor
+            if set -q fish_color_cwd_root
+                set color_cwd $fish_color_cwd_root
+            else
+                set color_cwd $fish_color_cwd
+            end
+            set suffix '#'
+        case '*'
+            set color_cwd $fish_color_cwd
+            set suffix '>'
+    end
+# main
     echo -n -s "$USER" @ (prompt_hostname) ' ' (set_color $color_cwd) (prompt_pwd) (set_color normal) "$suffix "
-    #echo -n (set_color cyan)(prompt_pwd) (set_color red)'❯'(set_color yellow)'❯'(set_color green)'❯ '
 
-    # Git
+# Git
     set last_status $status
     printf '%s ' (__fish_git_prompt)
     set_color normal
