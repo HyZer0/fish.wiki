@@ -5,7 +5,7 @@ sudo apt update
 ```
 
 ### 導入
-1. 
+1. apt コマンドで`fish`をインストール
 ```
 sudo apt install fish
 ```
